@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puente Digital - Agendar Cita</title>
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="page-doctores" class="bg-black text-white">
+
+  <div class="container-fluid min-vh-100 d-flex flex-column align-items-center justify-content-start py-4">
+    
+    <div class="app-container w-100 d-flex flex-column">
+      
+      <!-- Cabecera -->
+      <header class="app-header d-flex justify-content-between align-items-center w-100 mb-4 pb-3">
+        <div class="app-title h5 mb-0 fw-bold">PUENTE DIGITAL</div>
+        <div class="app-time h5 mb-0 fw-bold" id="header-time">10:09</div>
+      </header>
+
+      <!-- Asistente de Voz Fijo -->
+      <div class="voice-bubble d-flex align-items-center gap-3 p-4 mb-4" aria-live="polite">
+        <button class="play-btn d-flex align-items-center justify-content-center" id="main-play-btn" aria-label="Escuchar instrucción de voz">
+          <svg class="play-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="20" height="20">
+            <polygon points="6,4 20,12 6,20" />
+          </svg>
+        </button>
+        <div class="voice-text text-start" id="voice-instruction-text">
+          <span class="d-block text-uppercase fw-normal small mb-1">Voz dice:</span> "Elija qué tipo de médico necesita".
+        </div>
+      </div>
+
+      <!-- PASO 1: Selección de Especialidad -->
+      <section id="step-1" class="step-section w-100">
+        <h2 class="section-title text-center mb-4">TIPO DE MÉDICO</h2>
+        <div class="list-container d-flex flex-column">
+          <button class="btn giant-btn btn-blue w-100 d-flex align-items-center justify-content-center gap-3" id="btn-med-general" aria-label="Seleccionar Médico General">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28">
+              <path d="M4.5 16.5c-1.5 1.26-2.5 3.19-2.5 5.5"/>
+              <path d="M19.5 16.5c1.5 1.26 2.5 3.19 2.5 5.5"/>
+              <path d="M12 2v10a4 4 0 0 0 8 0V2"/>
+              <path d="M12 12a4 4 0 0 1-8 0V2"/>
+              <circle cx="12" cy="18" r="3"/>
+            </svg>
+            <span>MÉDICO GENERAL</span>
+          </button>
+          <button class="btn giant-btn btn-blue w-100 d-flex align-items-center justify-content-center gap-3" id="btn-dentista" aria-label="Seleccionar Dentista">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28">
+              <path d="M6 3c1.5 0 2.5 1 3 2.5.5-1.5 1.5-2.5 3-2.5.5 0 2.5.5 3 2.5.5-2 2.5-2.5 3-2.5.8 0 1.5.5 2 1.5.5 1 .5 3-.5 5.5C18.5 14.5 15 17 15 21c-1 0-2-.5-3-1-1 .5-2 1-3 1 0-4-3.5-6.5-4.5-8.5-1-2.5-1-4.5-.5-5.5.5-1 1.2-1.5 2-1.5z"/>
+            </svg>
+            <span>DENTISTA</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- PASO 2: Selección de Médico -->
+      <section id="step-2" class="step-section w-100 d-none">
+        <h2 class="section-title text-center mb-4">ELEGIR MÉDICO</h2>
+        <div class="list-container d-flex flex-column" id="doctores-list">
+          <!-- Rellenado dinámicamente -->
+        </div>
+      </section>
+
+      <!-- PASO 3: Selección de Hora -->
+      <section id="step-3" class="step-section w-100 d-none">
+        <h2 class="section-title text-center mb-4">SELECCIONAR HORA</h2>
+        <div class="list-container d-flex flex-column" id="horas-list">
+          <!-- Rellenado dinámicamente -->
+        </div>
+      </section>
+
+      <!-- PASO 4: Confirmación Final -->
+      <section id="step-4" class="step-section w-100 d-none d-flex flex-column flex-grow-1 justify-content-between">
+        
+        <div class="confirmation-card p-4 mb-4 text-center">
+          <h3 class="h5 text-uppercase mb-3 fw-bold">SU HORA MÉDICA</h3>
+          <div class="confirmation-day display-5 fw-bold mb-2" id="conf-day">MAÑANA</div>
+          <div class="confirmation-time display-4 fw-bold mb-3" id="conf-time">09:00 AM</div>
+          <div class="confirmation-doctor h4 fw-bold mb-2" id="conf-doc-name">Dra. Elena Vásquez</div>
+          <div class="confirmation-location h6 mb-0 text-muted" id="conf-location">Consultorio San Joaquín</div>
+        </div>
+
+        <!-- Acciones de Confirmación/Cancelación -->
+        <div class="w-100">
+          <button class="btn giant-btn btn-green w-100 d-flex align-items-center justify-content-center gap-3 mb-3" id="btn-confirmar-cita" aria-label="Confirmar y agendar hora">
+            <svg class="btn-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+            </svg>
+            <span>SÍ, AGENDAR</span>
+          </button>
+
+          <button class="btn giant-btn btn-red w-100 d-flex align-items-center justify-content-center gap-3" id="btn-cancelar-cita" aria-label="Cancelar y volver a empezar">
+            <svg class="btn-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+              <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+            </svg>
+            <span>CANCELAR</span>
+          </button>
+        </div>
+
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <script>
+    // --- LÓGICA DE DOCTORES (INLINE) ---
+
+    const DOCTORES = {
+      GENERAL: [
+        { id: 'dr_vasquez', nombre: 'Dra. Elena Vásquez', especialidad: 'Médico General' },
+        { id: 'dr_munoz', nombre: 'Dr. Carlos Muñoz', especialidad: 'Médico General' },
+        { id: 'dr_silva', nombre: 'Dra. Patricia Silva', especialidad: 'Médico General' }
+      ],
+      DENTISTA: [
+        { id: 'dr_araya', nombre: 'Dr. Rodrigo Araya', especialidad: 'Dentista' },
+        { id: 'dr_rojas', nombre: 'Dra. Camila Rojas', especialidad: 'Dentista' },
+        { id: 'dr_toledo', nombre: 'Dr. Felipe Toledo', especialidad: 'Dentista' }
+      ]
+    };
+
+    const HORAS = ['09:00 AM', '10:30 AM', '12:00 PM', '03:30 PM', '05:00 PM'];
+
+    let citaActual = {
+      rut: '',
+      nombre: '',
+      especialidad: '',
+      doctor: '',
+      hora: '',
+      fecha: 'MAÑANA',
+      lugar: 'Consultorio San Joaquín'
+    };
+
+    let pasoActual = 1;
+
+    // Reloj
+    function actualizarReloj() {
+      const el = document.getElementById('header-time');
+      if (el) {
+        const ahora = new Date();
+        let hrs = ahora.getHours();
+        let mins = ahora.getMinutes();
+        el.innerText = `${hrs < 10 ? '0' + hrs : hrs}:${mins < 10 ? '0' + mins : mins}`;
+      }
+    }
+    actualizarReloj();
+    setInterval(actualizarReloj, 60000);
+
+    // Asistente de Voz
+    function hablar(textoId, playBtnId) {
+      const textEl = document.getElementById(textoId);
+      const playBtn = document.getElementById(playBtnId);
+      if (!textEl) return;
+      
+      window.speechSynthesis.cancel();
+      
+      if (playBtn && playBtn.classList.contains('speaking')) {
+        playBtn.classList.remove('speaking');
+        return;
+      }
+      
+      document.querySelectorAll('.play-btn').forEach(btn => btn.classList.remove('speaking'));
+      
+      let texto = textEl.innerText;
+      if (texto.toUpperCase().startsWith("VOZ DICE:")) {
+        texto = texto.substring(9).trim();
+      }
+      
+      const utterance = new SpeechSynthesisUtterance(texto);
+      utterance.lang = 'es-CL';
+      
+      utterance.onstart = () => { if (playBtn) playBtn.classList.add('speaking'); };
+      utterance.onend = () => { if (playBtn) playBtn.classList.remove('speaking'); };
+      utterance.onerror = () => { if (playBtn) playBtn.classList.remove('speaking'); };
+      
+      window.speechSynthesis.speak(utterance);
+    }
+
+    document.getElementById('main-play-btn').addEventListener('click', () => {
+      hablar('voice-instruction-text', 'main-play-btn');
+    });
+
+    // Control de Pasos (usando d-none de Bootstrap)
+    function irAlPaso(paso) {
+      document.querySelectorAll('.step-section').forEach(section => {
+        section.classList.add('d-none');
+        section.classList.remove('fade-in');
+      });
+      
+      const stepEl = document.getElementById(`step-${paso}`);
+      if (stepEl) {
+        stepEl.classList.remove('d-none');
+        stepEl.classList.add('fade-in');
+      }
+      
+      pasoActual = paso;
+      actualizarInstruccionVoz(paso);
+    }
+
+    function actualizarInstruccionVoz(paso) {
+      const voiceText = document.getElementById('voice-instruction-text');
+      const playBtn = document.getElementById('main-play-btn');
+      let msg = '';
+      
+      switch(paso) {
+        case 1: msg = 'Elija qué tipo de médico necesita.'; break;
+        case 2: msg = 'Elija el doctor o doctora que prefiere.'; break;
+        case 3: msg = 'Seleccione la hora para su cita.'; break;
+        case 4: msg = 'Presione el botón verde para confirmar su hora el día de mañana.'; break;
+      }
+      
+      if (voiceText) {
+        voiceText.innerHTML = `<span>Voz dice:</span> "${msg}"`;
+      }
+      
+      window.speechSynthesis.cancel();
+      if (playBtn) playBtn.classList.remove('speaking');
+    }
+
+    function seleccionarEspecialidad(esp) {
+      citaActual.especialidad = esp;
+      
+      const doctoresContainer = document.getElementById('doctores-list');
+      doctoresContainer.innerHTML = '';
+      
+      DOCTORES[esp].forEach(doc => {
+        const btn = document.createElement('button');
+        btn.className = 'btn giant-btn btn-blue w-100 d-flex align-items-center justify-content-center gap-3 mb-3 fade-in';
+        
+        btn.innerHTML = `
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28">
+            <path d="M4.5 16.5c-1.5 1.26-2.5 3.19-2.5 5.5"/>
+            <path d="M19.5 16.5c1.5 1.26 2.5 3.19 2.5 5.5"/>
+            <path d="M12 2v10a4 4 0 0 0 8 0V2"/>
+            <path d="M12 12a4 4 0 0 1-8 0V2"/>
+            <circle cx="12" cy="18" r="3"/>
+          </svg>
+          <span>${doc.nombre}</span>
+        `;
+        btn.addEventListener('click', () => seleccionarDoctor(doc.nombre));
+        doctoresContainer.appendChild(btn);
+      });
+      
+      irAlPaso(2);
+    }
+
+    function seleccionarDoctor(docNombre) {
+      citaActual.doctor = docNombre;
+      
+      const horasContainer = document.getElementById('horas-list');
+      horasContainer.innerHTML = '';
+      
+      HORAS.forEach(hora => {
+        const btn = document.createElement('button');
+        btn.className = 'btn giant-btn btn-blue w-100 d-flex align-items-center justify-content-center gap-3 mb-3 fade-in';
+        btn.innerHTML = `
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span>${hora}</span>
+        `;
+        btn.addEventListener('click', () => seleccionarHora(hora));
+        horasContainer.appendChild(btn);
+      });
+      
+      irAlPaso(3);
+    }
+
+    function seleccionarHora(hora) {
+      citaActual.hora = hora;
+      
+      document.getElementById('conf-doc-name').innerText = citaActual.doctor;
+      document.getElementById('conf-time').innerText = citaActual.hora;
+      document.getElementById('conf-day').innerText = citaActual.fecha;
+      document.getElementById('conf-location').innerText = citaActual.lugar;
+      
+      irAlPaso(4);
+    }
+
+    function guardarYAgendar() {
+      localStorage.setItem('cita_doctor', citaActual.doctor);
+      localStorage.setItem('cita_especialidad', citaActual.especialidad === 'GENERAL' ? 'Médico General' : 'Dentista');
+      localStorage.setItem('cita_hora', citaActual.hora);
+      localStorage.setItem('cita_fecha', citaActual.fecha);
+      localStorage.setItem('cita_lugar', citaActual.lugar);
+      
+      window.speechSynthesis.cancel();
+      window.location.href = 'confirmacion.html';
+    }
+
+    function cancelarYReiniciar() {
+      citaActual.especialidad = '';
+      citaActual.doctor = '';
+      citaActual.hora = '';
+      irAlPaso(1);
+    }
+
+    // Inicio y Validación
+    document.addEventListener('DOMContentLoaded', () => {
+      const nombre = localStorage.getItem('paciente_nombre');
+      const rut = localStorage.getItem('paciente_rut');
+      
+      if (!nombre || !rut) {
+        window.location.href = 'index.html';
+        return;
+      }
+      
+      citaActual.nombre = nombre;
+      citaActual.rut = rut;
+      
+      document.getElementById('btn-med-general').addEventListener('click', () => seleccionarEspecialidad('GENERAL'));
+      document.getElementById('btn-dentista').addEventListener('click', () => seleccionarEspecialidad('DENTISTA'));
+      document.getElementById('btn-confirmar-cita').addEventListener('click', guardarYAgendar);
+      document.getElementById('btn-cancelar-cita').addEventListener('click', cancelarYReiniciar);
+    });
+  </script>
+</body>
+</html>

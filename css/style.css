@@ -1,0 +1,326 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap');
+
+/* Variables y Diseño del Sistema */
+:root {
+  --bg-color: #000000;
+  --bubble-bg: #151e2e;
+  --bubble-border: #1e293b;
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-yellow: #facc15;
+  --btn-blue: #2563eb;
+  --btn-blue-hover: #3b82f6;
+  --btn-green: #10b981;
+  --btn-green-hover: #34d399;
+  --btn-red: #ef4444;
+  --btn-red-hover: #f87171;
+  --play-btn: #eab308;
+  --play-btn-hover: #facc15;
+  --input-bg: #0f172a;
+  --input-border: #334155;
+  --input-focus: #3b82f6;
+  
+  --font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-family) !important;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Contenedor Principal (Simulación Móvil) */
+.app-container {
+  width: 100%;
+  max-width: 480px;
+  min-height: 90vh;
+  background-color: #000000;
+  border-radius: 24px;
+  position: relative;
+  margin: 0 auto;
+}
+
+/* Cabecera */
+.app-header {
+  border-bottom: 2px solid #1e293b;
+}
+
+.app-title {
+  font-family: var(--font-family);
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.app-time {
+  color: var(--text-primary);
+}
+
+/* Globo del Asistente de Voz */
+.voice-bubble {
+  background-color: var(--bubble-bg);
+  border: 2px solid var(--bubble-border);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(250, 204, 21, 0.05);
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.voice-bubble:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(250, 204, 21, 0.08);
+}
+
+/* Botón de Play */
+.play-btn {
+  background-color: var(--play-btn);
+  border: none;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(234, 179, 8, 0.3);
+}
+
+.play-btn:hover {
+  background-color: var(--play-btn-hover);
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(250, 204, 21, 0.4);
+}
+
+.play-btn:active {
+  transform: scale(0.95);
+}
+
+.play-icon {
+  fill: #000000;
+  margin-left: 2px; /* Alineación óptica del triángulo */
+}
+
+/* Texto dentro del Globo */
+.voice-text {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.voice-text span {
+  color: var(--text-muted);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Título de la Sección */
+.section-title {
+  color: var(--text-yellow) !important;
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Formulario e Inputs de Entrada (Sobreescritura de Bootstrap) */
+.form-label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.giant-input.form-control {
+  background-color: var(--input-bg) !important;
+  border: 3px solid var(--input-border) !important;
+  border-radius: 16px !important;
+  padding: 1.25rem 1rem !important;
+  font-size: 1.4rem !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.giant-input.form-control:focus {
+  background-color: var(--input-bg) !important;
+  border-color: var(--input-focus) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25) !important;
+}
+
+.giant-input::placeholder {
+  color: #475569 !important;
+}
+
+/* Botones de Acción Gigantes */
+.giant-btn.btn {
+  border: none !important;
+  border-radius: 20px !important;
+  padding: 1.5rem 1.25rem !important;
+  font-size: 1.5rem !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  margin-bottom: 1.25rem;
+}
+
+.giant-btn:active {
+  transform: scale(0.97) !important;
+}
+
+/* Colores específicos de Botones */
+.btn-blue {
+  background-color: var(--btn-blue) !important;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3) !important;
+}
+
+.btn-blue:hover {
+  background-color: var(--btn-blue-hover) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4) !important;
+}
+
+.btn-green {
+  background-color: var(--btn-green) !important;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3) !important;
+}
+
+.btn-green:hover {
+  background-color: var(--btn-green-hover) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4) !important;
+}
+
+.btn-red {
+  background-color: var(--btn-red) !important;
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.3) !important;
+}
+
+.btn-red:hover {
+  background-color: var(--btn-red-hover) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(239, 68, 68, 0.4) !important;
+}
+
+/* Iconos de los Botones */
+.btn-icon {
+  fill: currentColor;
+}
+
+/* Tarjeta de Confirmación de Hora */
+.confirmation-card {
+  background-color: #111827;
+  border: 2px solid #1e293b;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.confirmation-card h3 {
+  color: var(--text-primary);
+}
+
+.confirmation-day {
+  color: #93c5fd !important;
+}
+
+.confirmation-time {
+  color: var(--text-primary);
+}
+
+.confirmation-doctor {
+  color: var(--text-yellow);
+}
+
+.confirmation-location {
+  color: var(--text-muted);
+}
+
+/* Página de Comprobante / Éxito */
+.success-card {
+  background-color: #0f172a;
+  border: 3px solid #10b981;
+  border-radius: 28px;
+  box-shadow: 0 12px 40px rgba(16, 185, 129, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.success-badge {
+  background-color: rgba(16, 185, 129, 0.1);
+  border: 2px solid #10b981;
+  color: #10b981;
+  font-size: 1.1rem;
+  font-weight: 800;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  display: inline-block;
+  text-transform: uppercase;
+}
+
+.detail-row {
+  border-bottom: 1px solid #1e293b;
+}
+
+.detail-label {
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.detail-value {
+  color: var(--text-primary);
+}
+
+.detail-value.highlight {
+  color: var(--text-yellow);
+}
+
+/* Clases de utilidad y animación */
+.fade-in {
+  animation: fadeIn 0.4s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Estilo para los botones cuando se reproduce audio */
+.speaking {
+  animation: pulseAudio 1.2s infinite;
+}
+
+@keyframes pulseAudio {
+  0% {
+    box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(234, 179, 8, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(234, 179, 8, 0);
+  }
+}
+
+/* Estilos de retroalimentación de accesibilidad activa */
+.giant-btn:focus, .play-btn:focus {
+  outline: 4px solid #ffffff !important;
+  outline-offset: 2px !important;
+}
