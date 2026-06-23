@@ -19,8 +19,28 @@
   --input-bg: #0f172a;
   --input-border: #334155;
   --input-focus: #3b82f6;
+  --placeholder-color: #475569;
+  --card-bg: #111827;
+  --success-bg: #0f172a;
+  --day-color: #93c5fd;
   
   --font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body.light-mode {
+  --bg-color: #ffffff;
+  --bubble-bg: #f8fafc;
+  --bubble-border: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --text-yellow: #b45309; /* Mejor contraste sobre blanco */
+  --input-bg: #ffffff;
+  --input-border: #94a3b8;
+  --input-focus: #2563eb;
+  --placeholder-color: #94a3b8;
+  --card-bg: #f8fafc;
+  --success-bg: #f8fafc;
+  --day-color: #2563eb;
 }
 
 * {
@@ -37,12 +57,36 @@ body {
   overflow-x: hidden;
 }
 
+/* Transiciones de Tema */
+body,
+.app-container,
+.app-header,
+.confirmation-card,
+.success-card,
+.detail-row,
+.section-title,
+.confirmation-day,
+.confirmation-time,
+.confirmation-doctor,
+.confirmation-location,
+.detail-label,
+.detail-value,
+.app-title,
+.app-time,
+.voice-text,
+.voice-text span,
+.form-label,
+.success-badge,
+#theme-icon {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, fill 0.4s ease, stroke 0.4s ease;
+}
+
 /* Contenedor Principal (Simulación Móvil) */
 .app-container {
   width: 100%;
   max-width: 480px;
   min-height: 90vh;
-  background-color: #000000;
+  background-color: var(--bg-color);
   border-radius: 24px;
   position: relative;
   margin: 0 auto;
@@ -50,7 +94,7 @@ body {
 
 /* Cabecera */
 .app-header {
-  border-bottom: 2px solid #1e293b;
+  border-bottom: 2px solid var(--bubble-border);
 }
 
 .app-title {
@@ -71,7 +115,7 @@ body {
   border-radius: 20px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(250, 204, 21, 0.05);
   position: relative;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.4s ease, border-color 0.4s ease;
 }
 
 .voice-bubble:hover {
@@ -147,7 +191,7 @@ body {
   font-size: 1.4rem !important;
   font-weight: 600 !important;
   color: var(--text-primary) !important;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .giant-input.form-control:focus {
@@ -158,7 +202,7 @@ body {
 }
 
 .giant-input::placeholder {
-  color: #475569 !important;
+  color: var(--placeholder-color) !important;
 }
 
 /* Botones de Acción Gigantes */
@@ -221,10 +265,10 @@ body {
 
 /* Tarjeta de Confirmación de Hora */
 .confirmation-card {
-  background-color: #111827;
-  border: 2px solid #1e293b;
+  background-color: var(--card-bg);
+  border: 2px solid var(--bubble-border);
   border-radius: 24px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
 .confirmation-card h3 {
@@ -232,7 +276,7 @@ body {
 }
 
 .confirmation-day {
-  color: #93c5fd !important;
+  color: var(--day-color) !important;
 }
 
 .confirmation-time {
@@ -249,7 +293,7 @@ body {
 
 /* Página de Comprobante / Éxito */
 .success-card {
-  background-color: #0f172a;
+  background-color: var(--success-bg);
   border: 3px solid #10b981;
   border-radius: 28px;
   box-shadow: 0 12px 40px rgba(16, 185, 129, 0.15);
@@ -270,7 +314,7 @@ body {
 }
 
 .detail-row {
-  border-bottom: 1px solid #1e293b;
+  border-bottom: 1px solid var(--bubble-border);
 }
 
 .detail-label {
