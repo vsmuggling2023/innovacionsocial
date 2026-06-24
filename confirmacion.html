@@ -190,6 +190,11 @@
       document.getElementById('comp-doctor').innerText = `${doctor} (${especialidad})`;
       document.getElementById('comp-fecha-hora').innerText = `${fecha} a las ${hora}`;
       document.getElementById('comp-lugar').innerText = lugar || 'Consultorio San Joaquín';
+
+      // Auto-reproducir voz del comprobante (diseño para adulto mayor)
+      setTimeout(() => {
+        hablar('conf-voice-text', 'conf-play-btn');
+      }, 300);
       
       document.getElementById('btn-volver-inicio').addEventListener('click', (e) => {
         e.preventDefault();

@@ -281,6 +281,11 @@
       
       window.speechSynthesis.cancel();
       if (playBtn) playBtn.classList.remove('speaking');
+
+      // Auto-reproducir voz (diseño para adulto mayor)
+      setTimeout(() => {
+        hablar('voice-instruction-text', 'main-play-btn');
+      }, 150);
     }
 
     function seleccionarEspecialidad(esp) {
@@ -387,6 +392,9 @@
       document.getElementById('btn-confirmar-cita').addEventListener('click', () => irAlPaso(5));
       document.getElementById('btn-continuar-telefono').addEventListener('click', guardarYAgendar);
       document.getElementById('btn-cancelar-cita').addEventListener('click', cancelarYReiniciar);
+
+      // Auto-reproducir instrucción inicial al cargar la página
+      actualizarInstruccionVoz(1);
     });
   </script>
 </body>

@@ -168,6 +168,29 @@
       hablar('index-voice-text', 'index-play-btn');
     });
 
+    // Auto-reproducción al cargar o al primer toque (diseñado para adulto mayor)
+    let haHabladoInicial = false;
+    function intentarAutoHablar() {
+      if (haHabladoInicial) return;
+      haHabladoInicial = true;
+      hablar('index-voice-text', 'index-play-btn');
+      
+      // Remover listeners para evitar ejecuciones repetidas
+      document.removeEventListener('click', intentarAutoHablar);
+      document.removeEventListener('focusin', intentarAutoHablar);
+    }
+
+    window.addEventListener('load', () => {
+      // Intentar inmediatamente (si el navegador lo permite)
+      setTimeout(() => {
+        intentarAutoHablar();
+      }, 500);
+      
+      // Activar al primer clic o foco en cualquier elemento (interacción de usuario)
+      document.addEventListener('click', intentarAutoHablar);
+      document.addEventListener('focusin', intentarAutoHablar);
+    });
+
     // Formatear RUT simple
     const rutInput = document.getElementById('rut');
     rutInput.addEventListener('input', (e) => {
